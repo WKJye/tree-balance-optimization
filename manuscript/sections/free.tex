@@ -1,0 +1,64 @@
+\section{Optimization with mass-bearing ancestors}\label{sec:free}
+Fix $N$ labelled vertices with given masses. Permit specified outdegrees at each label, strict ancestor relations, prescribed direct edges and an optional root. Exclude a zero-mass leaf. Empty families are detected before reporting a score. For a label set $S$ write $m(S)=\sum_{i\in S}w_i$.
+\begin{theorem}\label{thm:dp}
+For either extremum, a finite subset recursion produces a witness and counts all optimum labelled trees in the exact-real arithmetic and logarithm comparison model. If $\Delta$ bounds the degrees, one fixed-parameter evaluation uses $O(K)$ operations and $O(\Delta^2 2^N)$ entries, where $K=\Delta^2 3^N+N\Delta 2^N$, after preprocessing root-state admissibility. Exact optimization takes $O(K^2)$ such operations.
+\end{theorem}
+\begin{proof}
+Fix $\lambda$ and minimize or maximize $A-\lambda B$. Let $F(S)$ be the optimum relative to the root of the subtree. Its leaf option contributes zero. For a degree $d$ put $c_d(x)=h(x)/\log d$ if $d\ge2$ and $c_1=0$. For nonempty $X$ define $G_d(1,X)=F(X)-c_d(m(X))$. For $k>1$ split out a nonempty proper $U\subset X$ containing the least label in $X$, optimize
+\[
+ G_d(1,U)+G_d(k-1,X\setminus U)
+\]
+over admissible sizes, and call its value $G_d(k,X)$. The candidate with root $r\in S$, $X=S\setminus\{r\}$ and $d$ children contributes
+\[
+ G_d(d,X)+c_d(m(X))-\lambda m(X).
+\]
+Only smaller subtree states are needed. Anchoring each removed block counts every unordered partition once. The node formula accounts for exactly its entropy and weighted-depth contribution. Multiply independent counts and sum over tied candidates. For a required ancestor $a$ of $b$, require $b$ in every subtree rooted at $a$. For a direct edge also require every subtree containing $b$ and excluding $a$ to have root $b$. An intermediate vertex on the $a,b$ path would violate this last condition. Degree and full-root requirements are tested where the root is selected. Subset pairs cost $3^N$ and root choices at most $N2^N$, giving the bounds under unit mask, count and arithmetic operations.
+
+For a nonempty family the optimum residual is positive below the optimal ratio and negative above it. Simulate a run at the unknown zero. Every tentative objective is affine in $\lambda$. Parallel lines are ordered directly; at an intersection evaluate the ordinary recursion to determine the side of the zero, or finish if the residual vanishes. At termination the selected tree supplies the ratio. One more pass at that ratio counts ties. This is Megiddo's parameter search \cite{megiddo}.
+\end{proof}
+
+Rational weights may be scaled to integers of sum $M$ without changing $J$. Then $1\le B\le H=(N-1)M$. If all allowed degrees above one have the form $b^{j_v}$ for a common integer $b\ge2$, take $L$ the least common multiple of the allowed exponents (one for an empty list). The numerator has the exact representation
+\[
+ P=\prod_{v:d_v\ge2}\left(s_v^{s_v}/\prod_{u\text{ child of }v}M_u^{M_u}\right)^{L/j_v},
+ \qquad J=\frac{\log P}{LB\log b}.
+\]
+Two integer depth passes detect constant $B$, when only $P$ needs optimization. Otherwise, starting at $(P_0,B_0)=(1,1)$, optimize the product $P^{B_0}/P_0^B$ by the same partitions. A residual of one certifies the optimum. For any other residual update the reference to the selected tree \cite{dinkelbach}. After the first feasible reference, each update improves the ratio strictly. For a fixed $B$ every selected $P$ is already extremal at that $B$, so a strict update cannot repeat a denominator. Each endpoint needs at most $H+2$ passes. Intermediate rational numerators and denominators have $O(NLMH\log(M+1))$ bits by bounding the powers in each of $O(N)$ factors. These are arithmetic and magnitude bounds.
+
+For mixed arities, round $Qc_d(x)$ to certified integers within one unit, with $Q=2^p$, using outward logarithm enclosures. The resulting integer numerator $U$ satisfies $|U-QA|\le E=2(N-1)$ by counting the root and child terms. Put $\ell=\max(1,M-\max_iw_i)$. If $z=Q^{-1}\opt U/B$, the true endpoint lies in $[z-E/(Q\ell),z+E/(Q\ell)]\cap[0,1]$. Distinct surrogate ratios differ by at least $H^{-2}$, so bisection with the integer residual locates an optimal witness on a finer rational mesh. Its error is at most $2E/(Q\ell)$. For a candidate $T_0$ at the surrogate minimum write $q_0=U_0/B_0$. Let $d(T,T_0)$ count labels with different inclusive descendant sets. The inclusion order recovers all parents, hence distinct trees have $d\ge1$. Use $k=\lfloor E(1+H/B_0)\rfloor+1$. If the minimum of $U-q_0B-kd$ is zero, every other tree has $Q(A-A_0 B/B_0)\ge k-E(1+B/B_0)>0$. For maximization reverse the signs of the penalty and comparison. This additive state test eventually certifies a genuine unique optimum: there are finitely many competitors, each true residual gap grows linearly after scaling by $Q$, and the penalties stay bounded. Equal surrogate scores alone cannot certify a true interior tie.
+
+\begin{theorem}\label{thm:group}
+Suppose a root has $m$ children each of own mass $c>0$ and precisely $q$ leaf children, with $m\ge q\ge2$. For fixed positive leaf masses the maximum groups consecutive blocks of $q$ sorted masses. For $q=2$ the minimum pairs the smallest with the largest, then repeats. Each placement is unique up to equal masses, permutations of siblings and permutations of whole groups. For $q=3,c=1$ and variable $m$, finding a minimum is strongly NP-hard.
+\end{theorem}
+\begin{proof}
+For total leaf mass $S$ and group sums $s_j$, $B=mc+2S$. Up to an additive constant the numerator is $\sum_j f(s_j)$, where
+\[
+ f(s)=h(s)/\log q-h(c+s)/\log m,\quad
+ f''(s)=1/(s\log q)-1/((c+s)\log m)>0 .
+\]
+Sort groups by decreasing total. Exchanging a smaller member of an earlier group with a larger member of a later group spreads the two totals strictly and raises the objective by strict convexity. All maximizing groups therefore concatenate in decreasing order. For pairs containing the smallest $a$ and largest $d$, replace $(a,x),(y,d)$ by $(a,d),(x,y)$. Both new sums lie between the old sums, with the total unchanged. Strict convexity gives strict improvement unless $x=d$ or $y=a$, in which case the unordered mass pairs coincide. Induction proves both sufficiency and equality.
+
+In a 3-PARTITION instance \cite{gj}, take $3m$ positive leaf weights, sum $mK$, each strictly between $K/4$ and $K/2$, and $q=3,c=1$. Jensen's bound $\sum f(s_j)\ge mf(K)$ is attained precisely by a partition into equal sums. Reading the groups of any minimizing placement decides the instance. The height is two and each internal mass can be one. For $s$ in the range of these sums, $s<2K$ and $f''(s)\ge [2K(2K+1)m]^{-1}$. Unequal integral sums with average $K$ have $\sum(s_j-K)^2\ge2$. Taylor's inequality at $K$ and division by $B=m(2K+1)$ give score excess at least
+\[
+ [2K(2K+1)^2m^2]^{-1}.
+\]
+When $K$ is polynomially bounded, an additive scheme polynomial in the input length and inverse error would detect equality. The same holds for a multiplicative FPTAS returning placements, since $J\le1$. Equality feasibility is in $\NP$ by the list of groups.
+\end{proof}
+
+\begin{theorem}\label{thm:heavy}
+Prescribe the roles of $I\ge2$ internal labels and $L\ge I+1$ leaves, with all own masses positive and all internal degrees at least two. Vary the mass $W$ of one internal label $z$, and let $a$ be the lightest leaf mass. Eventually every maximum has root $z$ and its value is constant in $W$. The minimum satisfies
+\[
+ \lim_{W\to\infty}\frac{W}{\log W}\min J=a/\log 2.
+\]
+Eventually every strict ancestor of $z$ in a minimum has just one off-path child, a leaf of mass $a$. If $a$ is unique, the root has children $z$ and that leaf; it carries the largest internal mass available outside $z$. Of the remaining subtrees $U$ rooted at $z$, exactly those minimizing $A(U)$ and then maximizing $B(U)$ attain the eventual minimum.
+\end{theorem}
+\begin{proof}
+If $z$ is at depth $d\ge1$, write $b_j$ for the number of off-path children and $s_j$ for their combined mass at the $j$th ancestor. At that fork the only $W$-dependent entropy difference is $h(W+t+s_j)-h(W+t)=s_j(\log W+1)+O(1/W)$ with fixed $t$. Since $B=dW+O(1)$, the limiting coefficient is $d^{-1}\sum_j s_j/\log(1+b_j)$. Rooted at $z$ the ratio is a fixed positive constant. There are finitely many trees. Now $s_j\ge ab_j$ and $b/\log(1+b)$ strictly increases for $b>0$. Equality requires $b_j=1$ and a single lightest leaf, as all own masses are positive. A root with children a lightest leaf and $z$ realizes equality: the subtree at $z$ has $I-1$ internal labels and $L-1\ge I$ leaves, so a comb with extra terminal children realizes the prescribed roles. Finiteness makes all strict coefficient gaps eventual.
+
+If the lightest leaf is unique then $d=1$. Write $C$ for the mass strictly below $z$ and $U$ for its subtree. Now
+\[
+ J=\frac{[h(W+C+a)-h(W+C)-h(a)]/\log2+A(U)}
+ {W+C+a+B(U)}.
+\]
+After the common leading term, the coefficient at order $1/W$ first compares $A(U)$. At a nonroot position of $U$, differentiating $A(U)$ with respect to its own mass gives the sum of $\log(s_v/M_{u(v)})/\log d_v$ over its strict ancestors, where $u(v)$ is the path child. Each term is positive. Exchanging a larger internal weight in $U$ with a lighter actual root would strictly reduce $A(U)$. Thus the heaviest available internal weight is at the actual root, fixing $C$. Equal $A(U)$ then gives strict preference for larger $B(U)$, with every tie in both quantities exact for all $W$. Taking a common threshold over the finite competitors proves the assertion.
+\end{proof}
+If roles are free, unary vertices excluded, $N\ge5$ and the smallest other own mass is unique, the same proof applies with $a$ that mass. A root with children $a,z$ and all remaining nodes children of $z$ is feasible. The necessary depth-one equality forces $z$ to be internal, and swapping another larger weight with the actual root reduces $A(U)$ as above.

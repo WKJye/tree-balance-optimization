@@ -1,0 +1,26 @@
+Unrestricted branching
+input -> padded size | vertices | YES | NO | repeated within an input list
+2 -> 2 | 11 | 15 | 7 | 6
+3 -> 3 | 16 | 4 | 3 | 7
+4 -> 5 | 26 | 14 | 6 | 20
+All 49 instances agree before padding, after padding, and on the tree.
+Full binary trees
+input -> padded size | vertices | YES | NO | repeated within an input list
+2 -> 2 | 11 | 15 | 7 | 6
+3 -> 4 | 23 | 4 | 3 | 7
+4 -> 4 | 23 | 14 | 6 | 20
+All 49 instances agree before padding, after padding, and on the tree.
+optimize: 7 cases, feasible labelled-tree counts [2, 545, 4, 65, 14, 3, 0]
+refine: 3 fixed trees verified against all local binary merges
+two levels: 4 cases, unordered leaf-grouping counts [105, 15, 280, 280]
+Compatible binary trees checked per instance: [5, 315, 945, 2079, 105, 3, 945]
+30 unplaced equal-weight leaves: both depths and labelled counts agree; 1782151988659863326386101665566204817109375 compatible trees.
+PASS: 528 tree/constraint/precision combinations, 6370 global refinements counted across them.
+The seven-node example has both stated exact expressions and unique witnesses.
+Equal-trichotomy width formula and four-child strict spread verified.
+Compatible sets, endpoints, tie counts, witnesses and comb criterion: 108 scenarios; 206352 tree/scenario comparisons.
+Forbidden four-leaf clades: all 256 tripartite hypergraphs on 2+2+2 vertices passed.
+15 packing inputs: 8 YES, 7 NO. All 30 shuffled tree decisions agree, up to 128 leaves.
+20 precedence-constrained scheduling inputs: 5340 binary tree candidates checked; all maximum depths agree.
+PASS: 88 cases with 3–5 leaves, 1291 feasible trees across cases.
+PASS: published resolution table agrees with the enumerated scores.

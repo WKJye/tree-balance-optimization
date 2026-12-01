@@ -1,0 +1,49 @@
+\section{Relative placement, clades and rooted triples}\label{sec:triples}
+Here internal vertices carry zero mass and all leaf masses are positive. The display of $ab\mid c$ means that $\operatorname{lca}(a,b)$ is strictly below $\operatorname{lca}(a,c)$, or equivalently that some clade contains $a,b$ and excludes $c$. A clade constraint specifies the entire descendant leaf set. A restriction to a subset of leaves deletes other leaves and suppresses unary vertices, including any stem above the new root.
+
+\begin{theorem}\label{thm:triples}
+For full binary candidates with positive rooted triples and required and forbidden clades, compatibility, both exact score endpoints, a witness and the count at each endpoint are computable in
+\[
+ \operatorname{poly}(\text{input length})+
+ O\!\left(\sum_v[3^{k_v}+k_v(1+r_v)2^{k_v}]\right)
+\]
+mask, arithmetic and comparison operations. Here $k_v$ is the number of child blocks and $r_v$ the number of projected triples at each fork of the skeleton of required clades.
+\end{theorem}
+\begin{proof}
+Adjoin singleton clades and the whole set to the nonempty required sets. Overlapping sets with neither contained in the other are incompatible. Otherwise inclusion gives the skeleton. At the smallest clade containing a triple, project its three labels to direct children. A common child for $a,b$ satisfies the observation; a common child for $c$ with exactly one of $a,b$ makes it impossible. If all three children differ, impose the projected triple there. For a forbidden clade equal to a required clade reject. A forbidden set crossing a child boundary partially is already impossible; otherwise project its union of whole children to a local forbidden set. The smallest containing skeleton clade locates each such test uniquely. An empty forbidden set is vacuous.
+
+Within $S$ of a local fork's child blocks, use all triples with all three entries in $S$. Connect each such $a,b$ by an undirected edge as in the compatibility method of Aho et al.\ \cite{aho}. A legal binary root split consists of two nonempty unions of connected components: the root must keep each edge together; if the third label remains on the same side the requirement passes to that child, and otherwise the split already satisfies it. Reject forbidden states, use zero relative cost on singletons, and take
+\[
+ D(S)=m(S)+\opt_{S=U\sqcup V}\{D(U)+D(V)\}.
+\]
+Induction proves that all and only feasible trees contribute, each once when the least block anchors one side. Multiply child counts, sum across ties and retain backpointers. The total depths add across skeleton forks, giving exact score endpoints by \eqref{eq:leaf}. Subset splits cost at most $3^{k_v}$; forming connected components for all subsets costs $O(k_v(1+r_v)2^{k_v})$ mask operations. Count bit lengths are additional costs.
+\end{proof}
+
+If mixed non-unary arities are allowed, the same projection works. At a legal $d$-partition with masses $m(U)$ add the residual
+\[
+ \bigl[h(m(S))-\sum_U h(m(U))\bigr]/\log d-\lambda m(S)
+\]
+to the optimal child residuals. Every block is a union of components of the active graph on the \emph{parent} set $S$. Keep these components fixed until all siblings have been chosen. Recompute them only upon descending into a child. This tests precisely all displayed triples by the preceding split argument. The anchored forest DP for one $S$ costs a polynomial in $k_v,r_v$ times $3^{c(S)}$, where $c(S)$ is its component count. Since $\sum_S3^{|S|}=4^{k_v}$, this gives a single-query bound $\sum_v\operatorname{poly}(k_v,r_v)4^{k_v}$ plus preprocessing. Theorem~\ref{thm:dp}'s search applies in the exact-real model; constant arity uses the telescoping numerator with logarithm to that base.
+
+Without forbidden clades one can decide in polynomial time whether the unrestricted binary minimum is still achievable. Form a directed graph on leaves: for $ab\mid c$ put $c\to a,b$ (one edge to each), for every nontrivial required proper clade put all outsiders before all members, and put each strictly lighter leaf before each heavier leaf. By the comb proof of Theorem~\ref{thm:refine}, all unconstrained binary minima are combs of nondecreasing mass from shallow to deep. In a linear ordering of such a comb a displayed triple has its third label first among the three, and every proper nonsingleton clade is a suffix. The last two entries are interchangeable and may be sorted. Thus a compatible tree attains the unrestricted minimum exactly when the graph is acyclic, and any topological order supplies one. Direct graph construction costs $O(n^2(1+g)+r)$ for $g$ required clades and $r$ triples.
+
+\begin{theorem}\label{thm:missing}
+Let $H$ be a skeleton on $p$ observed leaves, and let $k$ other leaves have known masses and unknown positions. Seek full binary trees whose restriction to the observed leaves refines $H$, allowing insertions above the observed root. Write $L_b=p+\sum_{v\text{ fork}}b^{d_v}$ for the degrees in $H$. The exact endpoints, witnesses and numbers of attaining labelled trees require $O(3^k L_3)$ operations and $O(2^k L_2)$ entries. If the unknown leaves have equal masses these bounds become $O((k+1)^2 L_3)$ and $O((k+1)L_2)$.
+\end{theorem}
+\begin{proof}
+Let $K$ denote one known leaf or a union of sibling blocks of a skeleton fork, identifying a singleton block with the corresponding child state. For a set $S$ of missing leaves let $F(K,S)$ optimize relative depth, and $G(S)$ optimize a free binary tree on nonempty $S$ by the binary split recurrence with the joint mass charged once. For singleton leaves the relative cost is zero. Add $m(K)+m(S)$ to the optimum over
+\begin{align*}
+ &F(K_1,Q)+F(K_2,S\setminus Q)
+ &&(K=K_1\sqcup K_2,\ Q\subseteq S),\\
+ &F(K,S\setminus Q)+G(Q)
+ &&(\varnothing\ne Q\subseteq S).
+\end{align*}
+In the first case split nonempty unions of whole known sibling blocks, anchoring one known side; in the second the root suppresses upon deleting the pure unknown child. These are disjoint and exhaustive classifications of the root by its known descendants. Induction on known size, then missing size, proves exactness and the count rule of Theorem~\ref{thm:triples}. There are at most three statuses per known sibling block and per unknown leaf over all subset/split choices. If all unknown masses agree replace $S$ by its cardinality $s$. For a split assigning $j$ missing labels to a distinguished side multiply by $\binom{s}{j}$. In a pure unknown split anchor one label and use $\binom{s-1}{j-1}$. This restores all labelled counts and proves the bounds.
+\end{proof}
+For a binary skeleton and one missing leaf of mass $x$, every completion inserts a new parent above a unique vertex $v$. The new weighted depth is $B(H)+M_v+x(d_v+1)$ with $d_v$ now denoting depth. Removal is inverse to insertion. The minimum/maximum over these affine costs determines all ties in linear time. The slope of a minimizing line is nonincreasing in $x$, by adding its two optimality inequalities at two different $x$; the opposite holds when maximizing depth. For known masses $(1,7,6)$ in $((a,b),c)$ and one new mass 4 there are five placements with depths $40,38,35,41,36$ (above the root, the $ab$ vertex, $a,b,c$, respectively). Thus the scores range from $C/41$ to $C/35$. Enforcing the exact clade $\{a,b\}$ leaves only three with endpoints $C/40,C/36$. This distinction affects both bounds.
+
+More generally, for a fixed binary skeleton on $p$ leaves, adding fresh distinct labels one at a time produces exactly
+\[
+ \prod_{j=0}^{k-1}(2(p+j)-1)
+\]
+distinct labelled completions. Each preceding tree has $2(p+j)-1$ insertion sites and deletion of the last label recovers its unique predecessor. For a family of compatible binary restrictions, multiply this number by the number of permitted restrictions, since every completion has exactly one restriction to the observed leaves. With two unknown leaves of mass 4 in the example just given, the 35 completions have minimum depth 49 and maximum depth 64, each attained twice.

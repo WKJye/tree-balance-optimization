@@ -1,0 +1,38 @@
+\section{What a partially resolved tree determines}\label{sec:refine}
+In an observed rooted tree keep every original labelled vertex and its mass. Each original fork is hard (fixed), required to be binary after resolution, or soft (any resolution including the original fork is allowed). Newly inserted auxiliary vertices have mass zero, degree at least two and no distinguished labels. Contracting their edges restores the observation. Original unary edges are retained. Choices at different forks are independent.
+\begin{theorem}\label{thm:refine}
+At a fork $v$ treat its children as blocks of masses $s_1,\ldots,s_d$. For a local resolution $P$ let $a_v(P)$ be its total entropy numerator on these blocks and let $b_v(P)=\sum_i s_i\operatorname{depth}_P(i)$. The global minimum or maximum is the unique zero of
+\[
+ G(\lambda)=\sum_v \opt_P [a_v(P)-\lambda b_v(P)].
+\]
+All equality cases are exactly the independent local optimizers at that common zero. If every fork is hard or required binary, the extremal witnesses cost $O(N\log(\max(2,\Delta)))$ arithmetic and comparison operations, where $\Delta$ is maximum original degree.
+\end{theorem}
+\begin{proof}
+A local resolution preserves the total mass passed to its parent, including its original root's own mass. It follows by grouping entropy terms by original forks that $A=\sum_v a_v$. Each original mass traverses a succession of local paths, giving $B=\sum_v b_v$. A unary vertex contributes $(0,s_1)$. Thus minimizing or maximizing the residual separates exactly. It is strictly decreasing, since all global lines have strictly negative slopes and the family is finite. Its sign changes at the relevant score and equality requires attaining every summand.
+
+At a fully resolved fork the telescoping numerator is $(h(\sum s_i)-\sum h(s_i))/\log2$. Minimizing $b_v$ amounts to Huffman merging \cite{huffman}: exchange the two lightest weights into deepest sibling leaves without increasing cost, contract them and add their joint mass to the optimal reduced cost. Induction proves optimality. Maximizing $b_v$ requires a comb: whenever a fork has two internal children $U,V$, choose $M_U\ge M_V$ and interchange $U$ with any child of $V$. Depth cost strictly increases by $M_U-M_{\mathrm{child}}>0$. On a comb the weights must increase with depth, up to equal depths or weights, by the two-leaf exchange. Conversely sorting attains the maximum because a maximum exists. Merging the heaviest two blocks repeatedly produces such a comb. All binary resolutions have the same positive numerator whenever a fork exists. Thus independent minimum-cost and maximum-cost merges give the upper and lower scores; a chain has its unique zero score. Heaps give the stated operation bound after computing masses in postorder.
+\end{proof}
+
+For a soft ternary with child masses $x,y,z$, put $s=x+y+z$, $U=h(s)-h(x)-h(y)-h(z)$ and $C=U(1/\log2-1/\log3)>0$. Merging a pair of mass $t$ changes the local $(a,b)$ by $(C,t)$. The lower residual chooses a largest pair if $\lambda>C/t_{\max}$ and otherwise retains the ternary. The upper residual chooses a smallest pair if $\lambda<C/t_{\min}$ and otherwise retains it. Equality at the indicated threshold permits both choices and all tied pairs. The degenerate all-chain case has no selectable fork. A sorted sweep across thresholds computes the root. One can instead select the median of remaining thresholds \cite{blum}, evaluate $G$ there, and permanently select the affine pieces on the root's side for at least half the forks. Summing the geometric series gives linear exact-real work, plus heap work for any large forced binary forks.
+
+For larger free forks, use the anchored partition recurrence of Theorem~\ref{thm:dp} on the child blocks, omitting the choice of a mass-bearing root and using each subset's total mass for its new zero-weight fork. A fixed-parameter query costs $O(N+\sum_v d_v^2 3^{d_v})$ operations over soft forks; a quadratic number in this query cost suffices for the exact-real endpoint by affine comparison. If the maximum soft degree $\Delta$ is fixed, enumerate the boundedly many local lines, retain their upper or lower envelope, and find the median of the multiset of remaining local breakpoints. Evaluate $G$ there, discard the ruled-out half, and incorporate every single remaining line into a running affine sum. Each unabsorbed envelope costs $O_\Delta(1)$ and contains a remaining breakpoint. The total is $O_\Delta(N)$ plus forced-binary heap work; testing all original lines at the zero restores ties on collinear faces. The rational implementation instead solves an integer surrogate with certified logarithm enclosures. A fixed or telescoped $d$-fork costs at most $d+1$ rounding units and a free one at most $3(d-1)$, from its at most $d-1$ internal terms and $2d-2$ edge terms. Their sum $E$ gives the same enclosure as in Section~\ref{sec:free} with $\ell$ the original depth cost. Selected witness scores are represented by exact logarithmic sums.
+
+\begin{theorem}\label{thm:width}
+The score range can vanish only if every variable fork of degree at least three is a ternary with three equal child masses. Under this condition let $(A_0,B_0)$ be the totals after resolving forced ternaries and retaining all soft ones, $J_0=A_0/B_0$, $T=\sum 2a_v$ over the soft ternaries of child mass $a_v$, and $\rho=\tfrac32(\log_2 3-1)$. The range width is
+\[
+ \frac{T}{B_0+T}|\rho-J_0|.
+\]
+For positive width the two endpoints require retaining all soft ternaries or resolving all of them, with any equal-mass pairing. For zero width every choice attains both endpoints.
+\end{theorem}
+\begin{proof}
+Compare two complete binary resolutions at one fork, fixing everything else. The numerator is the same positive number. For a ternary the possible added depths are the three pair sums, identical only when all masses agree. At a larger fork place four selected masses $a\le b\le c\le d$ in a common binary subtree. Relative depths $(2,2,2,2)$ and $(1,2,3,3)$ differ in total cost by $c+d-a>0$. This proves necessity. Resolving an equal ternary changes $(3a,3a)$ to $(3a\log_2 3,5a)$, so the choices have score $(A_0+\rho t)/(B_0+t)$ for a subset sum $t$ of the increments $2a_v$. Its difference from $J_0$ is $t(\rho-J_0)/(B_0+t)$, and the extreme subset sums $0,T$ occur. Cancellation can occur with $T>0$: join a soft three-unit-leaf star and a leaf of mass $x$ at a binary root. The retained score is one at $x=3$ and tends to zero as $x\to\infty$, since its numerator grows logarithmically. Continuity and $0<\rho<1$ give a finite cancellation point.
+\end{proof}
+
+A small example illustrates the common parameter. A root with child masses $(10,1,2)$ has a child of own mass 4 and three children of masses $(1,2,3)$. Both ternaries are soft. Writing $U_1=h(13)-h(10)-h(1)-h(2)$ and $U_2=h(6)-h(1)-h(2)-h(3)$, the minimum is $(U_1/\log2+U_2/\log3)/31$ and the maximum is $(U_1+U_2)/(25\log2)$. The minimum merges 10 with 2 at the root and keeps the inner ternary. Minimizing both local ratios would also merge 2 with 3 inside. The supplied verifier checks all sixteen candidates and the strict separation of the two endpoint witnesses.
+
+\begin{table}[ht]
+\centering
+\caption{Scores of all sixteen resolutions. Rows give the action on the root's three children and columns the action on its internal child's three children. A sum denotes the pair brought under a new binary vertex. Bold entries attain the two endpoints.}
+\label{tab:resolutions}
+\input{sections/refinement-table}
+\end{table}

@@ -1,0 +1,63 @@
+\section{Full-score feasibility and constrained minimization}\label{sec:hard}
+\begin{theorem}\label{thm:matching}
+Given a multiset of $N\ge2$ positive integer own masses, deciding whether some arrangement on a rooted tree attains $J=1$ is strongly NP-complete. This holds for height at most three and unbounded degree. It also holds on binary trees, even for a prescribed family of shapes with leaves on two adjacent levels and height $O(\log N)$.
+\end{theorem}
+\begin{proof}
+A parent array and bottom-up integer subtree sums give polynomial verification, including any degree, height or shape requirement. Reduce from strongly NP-complete numerical three-dimensional matching \cite{gj}. Three lists $X,Y,Z$ of $n$ positive integers must form triples $x+y+z=B$ using all copies once. A failed total-sum or range check has a fixed negative output. Constant-sized inputs may be decided directly.
+
+For the height-three claim pad to a prime $n\le m\le2n$ (Bertrand's theorem and trial division). Multiply the original entries by ten, put $K=10B$ and append $m-n$ dummy entries of values $1,2,K-3$ in the three respective lists. The nonzero residues $1,2,7$ sum to zero modulo ten only as a full triple. The padded problem has the same answer. Encode four coordinates by $(a;i,j,k)=a+bi+b^2j+b^3k$ with $b=1+4mK+4m$. Supply the following vertex masses, with all list occurrences counted:
+\[
+\begin{array}{c|c|c}
+\text{type}&\text{own mass}&\text{copies per occurrence}\\\hline
+ X_x&(4x;1,0,0)&1\\
+ Y_y&(2y;0,1,0)&1\\
+ L_z&(z;0,0,1)&2\\
+ P_x&(2(K-x);0,1,2)&1 .
+\end{array}
+\]
+Their total is $(4mK;m,2m,4m)$. Every coordinate of every subset is less than $b$. Equal subtree sums are therefore equal coordinate by coordinate. Add a vertex $R$ heavier by one than the combined mass of the entire list. It must be the root: its own branch at a parent would outweigh all siblings combined.
+
+Root children in a full-score tree must share the $m$ copies of the $i$ marker equally. Its degree is therefore $m$, since $m$ is prime and unary vertices cannot occur. Each root branch has coordinates $(4K;1,2,4)$. Its unique $i$-marked vertex $X_x$ must lie at its top, since otherwise the marker would have to be divided equally among at least two branches there. Its two remaining $j$ markers force degree two. Each of its two slots totals $(2(K-x);0,1,2)$. A slot has its unique $j$-marked vertex at the top. If this is $P_\xi$, all markers have been used, forcing a leaf and $\xi=x$. If it is $Y_y$, the other vertices are just two $L$ leaves with equal $z$; they are its two children and $x+y+z=K$. If a value $x$ occurs $c_x$ times, its branches have $2c_x$ slots, and the $c_x$ copies of $P_x$ consume precisely half. The remaining slots use each $Y$ once and use $2c_z$ copies of $L_z$ in $c_z$ pairs. Thus all input copies match, even when one branch has two slots of the same type. Conversely a matching gives one branch $X_x(P_x,Y_y(L_z,L_z))$ per triple under $R$. Each split is equal and the height is three.
+
+For binary trees pad to the least power of two $m=2^k\ge n$ instead. Omit $R$ and add $m-1$ copies of $b^4$ as a fifth coordinate. A subtree of total coordinates $(4tK;t,2t,4t,t-1)$ for $t=2^j\ge2$ must have a $b^4$ root. Otherwise its odd fifth-coordinate total could not be split into equal halves. After removing the root each half is the same vector with $t/2$ in place of $t$. Induction forces a perfect upper scaffold with $m$ bottom branches of the original type, which again recover a matching. A matching realizes exactly the prescribed scaffold with the stated five-vertex gadget at every bottom position. Leaves have depths $k+1,k+2$. There are $6m-1$ vertices in this version and $5m+1$ in the other. Fixed-dimensional radix encoding keeps all integers polynomial in the bounded matching instance. The constructions and integer checks take polynomial bit time.
+\end{proof}
+
+\begin{proposition}\label{prop:gap}
+If a tree on $N\ge2$ positive integer masses of total $S$ has $J<1$, then $1-J\ge[4N(N-1)S^2]^{-1}$. Consequently the full-score restrictions in Theorem~\ref{thm:matching} have no additive or multiplicative FPTAS returning a maximizer within the specified accuracy unless $\PP=\NP$.
+\end{proposition}
+\begin{proof}
+A unary vertex loses at least one unit of $B-A$. Otherwise some unequal fork has total child mass $s$ and proportions $p_i$; write $u=1/d$. Since $h''\ge1$ on $(0,1]$ and $\sum(p_i-u)=0$, its relative entropy is at least $\tfrac12\sum(p_i-u)^2$. Two unequal child masses differ by at least one unit, so the last expression is at least $1/(4s^2)$. The contribution to $B-A$ is $s\sum_i p_i\log(dp_i)/\log d\ge1/(4s\log d)$. Use $s\le S$, $\log d\le N$ and $B\le(N-1)S$. On the bounded instances inverse gap is polynomial. Choosing half the gap and checking full score by integers decides the source problem. As $J\le1$, a multiplicative scheme would also yield the required additive accuracy.
+\end{proof}
+
+\begin{theorem}\label{thm:packing}
+For unit leaf masses, zero internal masses and an explicitly given set of positive rooted triples promised compatible with a binary tree, deciding whether a score-one tree exists is NP-complete. This holds both for binary candidates and for arbitrary degrees at least two, already when the number of leaves is a power of two.
+\end{theorem}
+\begin{proof}
+Use a bounded 3-PARTITION instance with $3m$ items, total $mB$, each strictly between $B/4$ and $B/2$. Let $M=2^k$ be the least power of two at least $m$ and $q=2^h$ the least power strictly greater than $B$. At every one of the $M$ bottom positions in a perfect binary upper scaffold place a fork. Its left subtree is a perfect tree on $q$ marker leaves, one designated $c_j$ in block $j$. Its right subtree is the restriction of another perfect $q$-leaf tree to $q-B$ marker positions. The resulting binary marker tree is $K$. All its displayed triples specify its restriction uniquely: at the root, each side's leaves are connected by pair edges witnessed with a leaf from the other side, forcing this split, and the same argument recurses. A sparse equivalent description chooses one triple per internal nonroot vertex, with paired representatives from its children and an outgroup from its sibling. In each child the representative pairs connect its two subchildren, so by induction the active graph connects the whole child and never joins the two sides.
+
+Add $M-m$ filler items of size $B$. Give every item of size $s$ exactly $s$ fresh unit leaves. Choose one $x_0$ per item and for every other leaf $x$ in that item impose $x_0x\mid c_j$ for all $j$. There are $N=M(2q-B)+MB=2Mq$ leaves. Since $q\le2B$ and $M<2m$ the reduction is polynomial on bounded instances. All observations are compatible: replace any right marker by a binary subtree on that marker and all item leaves. Restriction restores $K$ and every required item pair lies below its LCA with any $c_j$.
+
+In a perfect-score binary tree on $N$ unit leaves every root-to-leaf path has exactly $H=\log_2N$ edges. Left markers already have depth $H$ in $K$. No edge on their paths can be subdivided, and no stem can be added. All block roots and their left-right splits are consequently fixed. Each block has $q$ right slots, of which $q-B$ are reserved. An item whose base leaf lies in block $j$ cannot extend outside that block, since its LCA with an exterior item leaf would lie above its LCA with $c_j$. Each block fills exactly $B$ slots. A filler occupies one whole block, so the remaining $m$ blocks give an equal-sum partition, necessarily into triples. Conversely any such partition fills the designated holes in the original perfect right subtrees, and all triples are then displayed.
+
+In every full-score tree with zero internal masses, $M_{\rm total}/w_i$ equals the product of the degrees along the root-to-leaf path. Here that ratio is a power of two for every leaf, so each occurring degree is a power of two. Replace each $2^j$-way split by a perfect binary tree on its equal-mass child blocks. This preserves full score and all displayed triples. Finally a candidate without unary vertices has at most $2N-1$ vertices and can be checked by integer subtree sums and triple evaluation in polynomial time.
+\end{proof}
+
+For binary candidates on these instances $A=N\log_2N$ is an integer. Non-full score implies $B\ge A+1$, hence $1-J\ge1/(N\log_2N+1)$. In the mixed case the local deficit proof above applies with $s\le N$, $\log d\le N$ and $B\le N(N-1)$, giving $1-J\ge1/[4N^3(N-1)]$. In both cases half-gap approximation would decide full-score feasibility in polynomial time.
+
+\begin{proposition}\label{prop:forbid}
+With only forbidden four-leaf clades the full-score question for unit-weight binary leaf trees is NP-complete, even with nonempty feasible family.
+\end{proposition}
+\begin{proof}
+For a three-dimensional matching instance \cite{karp} on three sets of size $m\ge2$, introduce $m$ marker leaves. Allow each allowed triple together with any one marker as a four-leaf clade. Set $s=2^{\lceil\log_2m\rceil}$ and add $s-m$ disjoint fresh four-leaf groups, each allowed only as a unit. Forbid every other four-subset, a polynomial list. A perfect binary tree on $4s$ leaves partitions its leaves into four-leaf clades. Its permitted partition gives a matching after removing fillers and markers; any matching can be joined with the fillers on a perfect binary scaffold. Independently a tree joining three and two leaves below a five-leaf root and appending all remaining leaves one at a time above that root has no four-leaf clade, ensuring nonempty feasible family. Integer verification and the binary gap above apply.
+\end{proof}
+
+\begin{theorem}\label{thm:schedule}
+For positive integer leaf weights and full binary candidates, finding a minimizing tree is strongly NP-hard even if every observed triple has the form $zi\mid j$ for a common reference leaf $z$ and the constraints are compatible.
+\end{theorem}
+\begin{proof}
+Take $n$ unit-time jobs with precedence edges and integer weights $w_i$. Minimizing $\sum_i w_i t_i$ over topological orders, with $t_i$ the position starting at one, is strongly NP-hard \cite{lenstra}. All weights may be made positive by adding one, which adds a fixed sum. Let $P=\sum_iw_i$ and give the new reference leaf mass $W=nP+1$. For every edge $i\to j$ impose $zi\mid j$. Any reversed topological order, read from shallow to deep alongside $z$ on a comb, is compatible. Here minimizing the score is maximizing depth cost by \eqref{eq:leaf}. Every depth is at most $n$. If $z$ has depth at most $n-1$, the cost is at most $(n-1)W+nP<nW$, below any such comb. Thus an optimum has $z$ at depth $n$ and exactly one job leaf off each of its $n$ ancestors. Reading jobs deep to shallow gives positions $t_i$, whose feasible orders are precisely the topological orders. Its cost is
+\[
+ nW+(n+1)P-\sum_i w_i t_i.
+\]
+An optimum recovers an optimal schedule with only polynomial weight growth. The numerator $C=\sum_i w_i\log_2((P+W)/w_i)$, including $z$, is at least one because some positive integer leaf has mass at most half of the total. Distinct integer depths bounded by $n(P+W)$ give a score gap at least $1/[n(P+W)]^2$. A fully polynomial additive or multiplicative scheme returning feasible trees would recover exact minimizers on the bounded source family.
+\end{proof}

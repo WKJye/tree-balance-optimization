@@ -1,0 +1,54 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,booktabs,hyperref}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.65in,centering]{geometry}
+\hypersetup{hidelinks,pdftitle={Optimizing a Universal Tree Balance Index under Mass and Topology Constraints},pdfauthor={KJye Wang}}
+\raggedbottom
+\makeatletter
+\let\reportsetauthors\@setauthors
+\renewcommand{\@setauthors}{\begingroup\let\MakeUppercase\@firstofone\reportsetauthors\endgroup}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\opt}{opt}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\PP}{\mathrm{P}}
+\title[Optimizing a universal tree balance index]{Optimizing a Universal Tree Balance Index under Mass and Topology Constraints}
+\author{KJye Wang}
+\date{Technical Report --- Version 0.1, December 2026}
+\begin{document}
+\begin{abstract}
+A tree balance index can be evaluated on a single rooted tree even when internal vertices carry mass, but incomplete observations may admit many trees with different scores. We determine exact score ranges by decomposing labelled trees into unordered partitions and observed trees into independent local refinements. We characterize when a partially resolved topology has zero score range and give algorithms for positive rooted triples, clade observations and leaves of unknown position. A heavy internal vertex selects a specific class of extremal configurations. Deciding whether some arrangement of positive vertex masses attains score one is strongly NP-complete, even on trees of height three or on a prescribed family of binary shapes. With unit leaf masses and compatible positive triples, full-score feasibility remains NP-complete. Finding a minimum under triples with a common reference leaf is strongly NP-hard. Explicit gaps rule out fully polynomial approximation schemes in these restricted families.
+\end{abstract}
+\maketitle
+\section{Introduction}
+An observed lineage can record populations at internal vertices, leave polytomies unresolved, or identify relationships among only some leaves. For each form of observation the feasible trees differ. Even a compatible list of rooted triples need not give the same score bounds as the refinements of one tree returned by a compatibility algorithm. Our object is the full interval between the minimum and maximum of the universal balance index $J^1$ on each finite feasible family. Intermediate scores need not fill that interval.
+
+Lemant, Le Sueur, Manojlovi\'c and Noble developed the index and its relation to weighted path length \cite{lemant}. Manojlovi\'c, Ahmed, Viossat and Noble identify its earlier history, give the full-arity leafy identity and describe Huffman maximizers for binary leaf trees \cite[Propositions 1--2]{manoj}. Schubr proves the broom conjecture for equal leaf masses and unrestricted branching without unary vertices \cite{schubr}. Our problem concerns positive masses at internal vertices and labelled or partially observed topologies. The algorithms use classical minimum-redundancy coding \cite{huffman}, root-split compatibility \cite{aho}, and fractional optimization \cite{megiddo,dinkelbach}. The hardness proofs encode numerical matching, partition into triples, or precedence-constrained scheduling in tree masses, placement or compatibility. Varma studies a related existence problem whose input gives accumulated subtree sizes \cite{varma}. Here the input gives individual own masses, and equal branch totals must emerge from their arrangement. For compatible rooted triples, Jansson, Rajaby and Sung optimize resolution or additional displayed triples \cite{jansson}; our objective depends on the mass and position of every fork. We specify which computational model applies to each claim.
+
+\section{Score and admissible trees}\label{sec:score}
+Our finite rooted trees have unordered children, unit-length edges and at least two vertices. Each vertex has own mass $w_v\ge0$ and every leaf has positive mass. Let $M_v$ be its inclusive subtree mass, $s_v=M_v-w_v$ its strict descendant mass, $d_v$ its number of children, and $h(x)=x\log x$, with $h(0)=0$ and natural logarithms. Write
+\[
+ a_v=\frac{h(s_v)-\sum_{u\text{ child of }v}h(M_u)}{\log d_v}
+ \quad(d_v\ge2),\qquad
+ A=\sum_v a_v,\quad B=\sum_v s_v,\quad J=A/B,
+\]
+with $a_v=0$ at unary vertices and leaves. All trees in this paper have $B>0$. Each unit of mass appears in $s_v$ once per strict ancestor, so $B=\sum_v w_v\operatorname{depth}(v)$, with the root at depth zero. At a fork $a_v/s_v$ is the normalized entropy of its child masses. Thus $0\le J\le1$, equality at one requires equal positive child masses at every fork and no unary vertices, and equality at zero requires a chain \cite{lemant,manoj}. Changing the root's own mass has no effect. All statements concerning identical weights distinguish labels unless a quotient by weight-preserving permutations is specified.
+
+A \emph{leaf tree} has zero internal masses. In a full binary leaf tree each internal $h(M_v)$ cancels once, leaving
+\begin{equation}\label{eq:leaf}
+ C=\frac{h(M)-\sum_i h(w_i)}{\log 2},\qquad J=C/B,
+\end{equation}
+where $M$ is total leaf mass. This is the binary case of the leafy tree identity \cite{lemant,manoj}. The same cancellation applies to the child blocks of a single fully binary refinement, even when these blocks contain mass-bearing ancestors.
+
+\input{sections/free}
+\input{sections/refine}
+\input{sections/triples}
+\input{sections/reductions}
+\section{Scope and verification}
+All unrestricted arrangements considered computationally have finitely many labels. The score-one reductions use integer equalities, so a positive certificate can be checked without evaluating a logarithm. Finding an unrestricted minimum with free leaf and internal roles and positive own masses, with unary vertices excluded, has a different decision structure. Its strong NP-hardness does not follow from the fixed-height leaf-placement reduction. For unrestricted mixed arities, endpoint interval enclosures can converge without certifying equality of tied interior values. For tied lightest leaves the dominant-vertex theorem describes the leading coefficient and its equality structure, but leaves the general secondary selection problem open in this report.
+
+The accompanying archive contains the comparison programs, a pinned Lean project and the claim-by-claim record in \texttt{verification/theorem\_mapping.md}. Formal algebraic implications, finite combinatorial certificates and complete complexity reductions have different scopes. In particular, the NP-completeness conclusions rely on the written algorithms, bit bounds and classical complexity theorems. The release checks reproduce the finite tests described in that record. AI systems assisted the originating project in exploring proofs, producing programs and Lean proofs, and assisted the preparation and review of this report. The archive records machine checks and does not claim independent human peer review.
+\input{sections/references}
+\end{document}
