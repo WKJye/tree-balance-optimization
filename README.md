@@ -1,5 +1,7 @@
 # Optimizing a Universal Tree Balance Index under Mass and Topology Constraints
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24726789.svg)](https://doi.org/10.5281/zenodo.24726789)
+
 **KJye Wang · Technical Report — Version 0.1 · December 2026**
 
 [Read the report (PDF)](manuscript/manuscript.pdf) · [LaTeX source](manuscript/main.tex)
@@ -57,3 +59,5 @@ AI-assisted exploration, coding, formalization, manuscript preparation and verif
 ## Archive and rights
 
 GitHub maintains the report and its reproducible materials. Stable editions are archived on Zenodo. Cite the version DOI for the edition used. Substantive revisions use Zenodo’s new-version feature and receive a version DOI in the same series. The paper and research documentation use CC BY 4.0 and original software uses MIT. Third-party material retains its original terms. [Full rights notice](LICENSE) · [Citation metadata](CITATION.cff)
+
+Wang, KJye (2026). *Optimizing a Universal Tree Balance Index under Mass and Topology Constraints* (Version 0.1). Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24726789) · [All versions](https://doi.org/10.5281/zenodo.24726788) · [Archived files](https://zenodo.org/records/24726789)

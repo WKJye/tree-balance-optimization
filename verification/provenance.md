@@ -27,3 +27,18 @@ The programs under computation/E02/ and computation/E03/ retain their original f
 ## AI use and review
 
 AI systems assisted the project in proof exploration, development and revision of formal proofs, implementation of solvers and finite checks, English drafting, literature verification and preparation of this archive. The release was assembled from the fixed research snapshot. AI systems are not credited as authors. The author should review mathematical priority, all statements and proof details, and numerical and formal evidence before submission to a journal. This version documents no completed independent specialist peer review.
+
+## Public archive
+
+GitHub first published this repository on 2026-12-01T18:01:49Z (UTC). The archived edition uses [commit d22011eedb3e0245d9ddc0c4d4e8fec31e04b68b](https://github.com/WKJye/tree-balance-optimization/commit/d22011eedb3e0245d9ddc0c4d4e8fec31e04b68b). Zenodo published the record on 2026-12-01T18:21:49.313199+00:00 (UTC). The edition date 2026-12-02 uses the Asia/Tokyo calendar date of first GitHub availability. [Version DOI](https://doi.org/10.5281/zenodo.24726789) · [Concept DOI](https://doi.org/10.5281/zenodo.24726788)
+
+| Public deposit file | SHA-256 | Bytes |
+|---|---|---:|
+| P02-v0.1.pdf | `14c7d2a8b3be3bbadc3f104a195eb604a7f14f18cd517f6801d5c46bfe98b075` | 143807 |
+| RIGHTS.txt | `284174062c417716cdd25727d6d8ee51ca893f24a359386f62e506493685ac78` | 2333 |
+| SHA256SUMS.txt | `e2af953ff4afe5d1ae625dee0b975c261fa5033c42bcdca7b0d3ec59ff46a1c0` | 257 |
+| tree-balance-optimization-v0.1.zip | `01c7aa4abb51c7942202610e37e587f23c6568c547e3b96bc301d3267039aa78` | 364226 |
+
+## Related research records
+
+[Leaf-only global minimizers](https://doi.org/10.5281/zenodo.24726107)

@@ -9,6 +9,7 @@ version: "0.1"
 date-released: "2026-12-02"
 repository-code: "https://github.com/WKJye/tree-balance-optimization"
 license-url: "https://github.com/WKJye/tree-balance-optimization/blob/main/LICENSE"
+doi: "10.5281/zenodo.24726789"
 preferred-citation:
   type: report
   title: "Optimizing a Universal Tree Balance Index under Mass and Topology Constraints"
@@ -18,4 +19,7 @@ preferred-citation:
   year: 2026
   version: "0.1"
   date-released: "2026-12-02"
-  url: "https://github.com/WKJye/tree-balance-optimization"
+  doi: "10.5281/zenodo.24726789"
+  url: "https://doi.org/10.5281/zenodo.24726789"
+  publisher:
+    name: Zenodo
